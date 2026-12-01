@@ -55,10 +55,7 @@ class TranslatorTest extends TestCase
             {
                 $this->deeplClient = new class ('fake-auth-key') extends DeeplTranslator
                 {
-                    /**
-                     * @inheritDoc
-                     */
-                    public function translateText($texts, ?string $sourceLang, string $targetLang, array $options = [])
+                    public function translateText($texts, ?string $sourceLang, string $targetLang, array $options = []): array
                     {
                         return [new TextResult(
                             'translation of ' . json_encode($texts) . ' from ' . $sourceLang . ' to ' . $targetLang,
